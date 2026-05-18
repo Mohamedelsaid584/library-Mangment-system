@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - المكتبة</title>
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/global.css">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f7fb 0%, #d8e2f1 100%);
+            color: #102a43;
+        }
+
+        .login-card {
+            width: min(520px, 90%);
+            background: rgba(255, 255, 255, 0.96);
+            padding: 2rem;
+            border-radius: 24px;
+            box-shadow: 0 28px 60px rgba(16, 42, 67, 0.12);
+            border: 1px solid rgba(16, 42, 67, 0.08);
+        }
+
+        .login-card h1 {
+            margin-bottom: 1rem;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        .login-card label {
+            display: block;
+            margin: 1rem 0 0.4rem;
+            font-weight: 600;
+        }
+
+        .login-card input[type="text"],
+        .login-card input[type="password"] {
+            width: 100%;
+            padding: 0.95rem 1rem;
+            border-radius: 14px;
+            border: 1px solid #cbd5e1;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .login-card input:focus {
+            border-color: #2c5282;
+        }
+
+        .login-card .form-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .login-card button {
+            width: 100%;
+            padding: 1rem;
+            margin-top: 1.2rem;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(95deg, #1e3a5f, #2c5282);
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .login-card button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 15px 30px rgba(16, 42, 67, 0.18);
+        }
+
+        .login-card .message {
+            margin-top: 1rem;
+            min-height: 1.4rem;
+            font-weight: 600;
+        }
+
+        .login-card .note {
+            margin-top: 1.4rem;
+            font-size: 0.95rem;
+            color: #4a5568;
+            text-align: center;
+        }
+
+        .login-card .note a {
+            color: #2c5282;
+            text-decoration: none;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-card">
+        <h1>تسجيل الدخول</h1>
+        <form id="loginForm">
+            <label for="username">اسم المستخدم</label>
+            <input type="text" id="username" autocomplete="username" placeholder="أدخل اسم المستخدم">
+
+            <label for="password">كلمة المرور</label>
+            <input type="password" id="password" autocomplete="current-password" placeholder="أدخل كلمة المرور">
+
+            <div class="form-row">
+                <label><input type="checkbox" id="rememberMe"> تذكرني</label>
+            </div>
+
+            <button type="submit">دخول</button>
+            <div id="loginMessage" class="message"></div>
+        </form>
+        <p class="note">يمكنك <a href="user/home.html">تصفح الكتب بدون تسجيل</a>، ولكن الاستعارة تحتاج حساب.</p>
+        <p class="note">ليس لديك حساب؟ <a href="signup.html">أنشئ حسابًا جديدًا</a></p>
+    </div>
+
+    <script src="assets/js/shared.js"></script>
+    <script src="login.js"></script>
+</body>
+
+</html>

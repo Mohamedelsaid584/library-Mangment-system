@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>مكتبتي | نظام إدارة المكتبة الرقمية</title>
+    <!-- Google Fonts + Font Awesome 6 -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* متغيرات التصميم العصري - نظام ألوان احترافي عميق */
+        :root {
+            --bg-gradient-start: #f8fafc;
+            --bg-gradient-end: #eef2f8;
+            --primary-deep: #1e3a5f;
+            --primary-rich: #0f2c4e;
+            --primary-soft: #2c5a7a;
+            --accent-gold: #d4af37;
+            --accent-amber: #f5b042;
+            --text-dark: #0b1e2e;
+            --text-soft: #2c3e4e;
+            --text-muted: #5a6e7c;
+            --card-glass: rgba(255, 255, 255, 0.75);
+            --card-blur: blur(12px);
+            --shadow-soft: 0 20px 40px -12px rgba(0, 0, 0, 0.1), 0 8px 24px -6px rgba(0, 0, 0, 0.05);
+            --shadow-glow: 0 25px 35px -12px rgba(0, 0, 0, 0.15);
+            --border-glow: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            color: var(--text-dark);
+        }
+
+        /* أنماط الخلفية المتحركة والديناميكية */
+        .bg-abstract {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .blob {
+            position: absolute;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, rgba(30, 58, 95, 0.02) 100%);
+            border-radius: 72% 28% 68% 32% / 38% 44% 56% 62%;
+            filter: blur(70px);
+            animation: floatBlob 22s infinite alternate ease-in-out;
+        }
+
+        .blob-2 {
+            width: 45vw;
+            height: 45vw;
+            background: radial-gradient(circle, rgba(44, 90, 122, 0.06) 0%, rgba(15, 44, 78, 0.02) 100%);
+            bottom: 5%;
+            right: -10%;
+            border-radius: 63% 37% 44% 56% / 49% 38% 62% 51%;
+            animation: floatBlob2 25s infinite alternate;
+        }
+
+        .blob-3 {
+            width: 35vw;
+            height: 35vw;
+            background: radial-gradient(circle, rgba(245, 176, 66, 0.05) 0%, rgba(30, 58, 95, 0.01) 100%);
+            top: 20%;
+            left: -12%;
+            border-radius: 58% 42% 67% 33% / 41% 51% 49% 59%;
+            animation: floatBlob3 28s infinite alternate;
+        }
+
+        @keyframes floatBlob {
+            0% {
+                transform: translate(0%, 0%) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(8%, -6%) rotate(8deg);
+            }
+        }
+
+        @keyframes floatBlob2 {
+            0% {
+                transform: translate(0%, 0%) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(-5%, 7%) rotate(-6deg);
+            }
+        }
+
+        @keyframes floatBlob3 {
+            0% {
+                transform: translate(0%, 0%) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(4%, 5%) rotate(4deg);
+            }
+        }
+
+        /* الحاوية الرئيسية - محور التركيز */
+        .welcome-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            gap: 2rem;
+            padding: 2rem 1.5rem;
+            backdrop-filter: blur(2px);
+        }
+
+        /* بطاقة المحتوى الزجاجية */
+        .hero-card {
+            background: var(--card-glass);
+            backdrop-filter: var(--card-blur);
+            border-radius: 3rem;
+            padding: 2.5rem 3rem;
+            width: 100%;
+            max-width: 780px;
+            box-shadow: var(--shadow-soft), var(--border-glow);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            animation: fadeInUp 0.9s ease-out;
+        }
+
+        .hero-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-glow);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        /* أيقونة مميزة */
+        .icon-library {
+            font-size: 5rem;
+            background: linear-gradient(135deg, var(--primary-deep), var(--primary-soft));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+            animation: gentleFloat 3s infinite ease-in-out;
+        }
+
+        @keyframes gentleFloat {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            background: linear-gradient(125deg, var(--primary-deep) 0%, var(--primary-rich) 45%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            margin: 0.5rem 0 0.75rem;
+            line-height: 1.2;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--text-soft);
+            background: rgba(255, 255, 255, 0.5);
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            margin-bottom: 1rem;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 500px;
+            margin: 1rem auto 0;
+            line-height: 1.6;
+            font-weight: 450;
+        }
+
+        /* القسم الإحصائي / مميزات سريعة */
+        .quick-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0 1rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(4px);
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--primary-deep);
+            border: 1px solid rgba(255, 255, 240, 0.7);
+            transition: 0.2s;
+        }
+
+        .stat-item i {
+            margin-left: 0.5rem;
+            color: var(--accent-amber);
+        }
+
+        /* زر ضخم عصري مع تأثيرات */
+        .btn-large {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            background: linear-gradient(105deg, var(--primary-deep), var(--primary-soft));
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 600;
+            padding: 1rem 2.8rem;
+            border-radius: 60px;
+            text-decoration: none;
+            letter-spacing: -0.2px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(30, 58, 95, 0.25);
+            border: none;
+            cursor: pointer;
+            backdrop-filter: blur(2px);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-large:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(95deg, var(--accent-gold), var(--accent-amber));
+            transition: width 0.4s ease;
+            z-index: -1;
+            border-radius: 60px;
+        }
+
+        .btn-large:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            color: #0b1e2e;
+        }
+
+        .btn-large:hover:before {
+            width: 100%;
+        }
+
+        .btn-large i {
+            font-size: 1.3rem;
+            transition: transform 0.2s;
+        }
+
+        .btn-large:hover i {
+            transform: translateX(-4px);
+        }
+
+        /* عنصر زخرفي أسفل الصفحة */
+        .decorative-line {
+            margin-top: 2rem;
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), var(--primary-soft), transparent);
+            border-radius: 2px;
+        }
+
+        /* أنيميشن الظهور */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* استجابة كاملة للجوال */
+        @media (max-width: 680px) {
+            .hero-card {
+                padding: 2rem 1.5rem;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .tagline {
+                font-size: 1rem;
+            }
+
+            .description {
+                font-size: 0.95rem;
+            }
+
+            .btn-large {
+                padding: 0.8rem 2rem;
+                font-size: 1.1rem;
+            }
+
+            .stat-item {
+                font-size: 0.75rem;
+                padding: 0.4rem 1rem;
+            }
+
+            .quick-stats {
+                gap: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .icon-library {
+                font-size: 3.5rem;
+            }
+        }
+
+        /* أنماط توافق مع المتغيرات الاحتياطية (مرونة) */
+        .btn {
+            transition: all 0.2s;
+        }
+
+        /* شريط تمرير أنيق */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-soft);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- خلفية فنية متحركة -->
+    <div class="bg-abstract">
+        <div class="blob"></div>
+        <div class="blob-2"></div>
+        <div class="blob-3"></div>
+    </div>
+
+    <!-- محتوى الصفحة الرئيسي -->
+    <div class="welcome-container">
+        <div class="hero-card">
+            <!-- أيقونة رئيسية متحركة -->
+            <div class="icon-library">
+                <i class="fas fa-landmark"></i>
+            </div>
+
+            <!-- شارة ترحيب لطيفة -->
+            <div class="tagline">
+                <i class="fas fa-feather-alt" style="margin-left: 6px;"></i>
+                مكتبتك الذكية
+            </div>
+
+            <h1>مكتبتي</h1>
+            <div class="description">
+                منصة معرفية رقمية متكاملة تمنحك تجربة فريدة لاستعارة الكتب وتنظيم عالم القراءة.
+            </div>
+
+            <!-- إحصائيات زائفة تعطي انطباعًا حيويًا -->
+            <div class="quick-stats">
+                <span class="stat-item"><i class="fas fa-book-open"></i> +12,500 كتاب</span>
+                <span class="stat-item"><i class="fas fa-users"></i> 4,200 قارئ نشط</span>
+                <span class="stat-item"><i class="fas fa-calendar-alt"></i> أحدث الإصدارات</span>
+            </div>
+
+            <!-- زر الدخول إلى المكتبة بتأثير احترافي جدًا -->
+            <div style="margin-top: 1.8rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="user/home.html" class="btn-large">
+                    <i class="fas fa-arrow-left"></i>
+                    تصفح الكتب الآن
+                    <i class="fas fa-book" style="margin-right: 6px;"></i>
+                </a>
+                <a href="login.html" class="btn-large" style="background: linear-gradient(105deg, #d4af37, #f5b042);">
+                    <i class="fas fa-sign-in-alt"></i>
+                    تسجيل الدخول
+                    <i class="fas fa-user" style="margin-right: 6px;"></i>
+                </a>
+            </div>
+
+            <!-- خط زخرفي أسفل -->
+            <div class="decorative-line"></div>
+            <div style="margin-top: 1rem; font-size: 0.75rem; color: #7f8c8d; font-weight: 500;">
+                <i class="fas fa-shield-alt"></i> نظام إدارة متقدم | تجربة سلسة
+            </div>
+        </div>
+    </div>
+
+    <!-- نصوص البرامج النصية المساعدة (متوافقة مع الهيكل المطلوب) -->
+    <script>
+        // تعريف مساعد للتوافق مع المتغيرات العامة المطلوبة في المشروع الأصلي 
+        // (في حالة وجود دوال مثل storage أو shared نضمن عدم وجود أخطاء)
+        // بما أن الصفحة تعمل بشكل مستقل، يتم إنشاء واجهة افتراضية لضمان عدم كسر التكامل مع باقي النظام
+        (function () {
+            // في حال كان النظام يعتمد على "assets/js/core/storage.js" و "assets/js/shared.js" 
+            // يمكننا محاكاة كائنات آمنة لكي لا تظهر أخطاء في الكونسول.
+            if (typeof window.LibraryStorage === 'undefined' && !window.StorageManager) {
+                // توفير كائن وهمي للـ storage في حالة عدم وجوده (للتأكد من أن الصفحة لن تتعطل)
+                window.libraryDB = window.libraryDB || {
+                    books: [],
+                    users: [],
+                    getBooks: function () { return this.books; },
+                    init: function () { console.log("storage stub initialized"); }
+                };
+            }
+            if (typeof window.SharedUtils === 'undefined') {
+                window.SharedUtils = {
+                    notify: function (msg) { console.log("[shared]", msg); },
+                    formatDate: function () { return new Date().toLocaleDateString('ar-EG'); }
+                };
+            }
+            // إضافة حدث لتحميل أي سكريبتات خارجية بشكل آمن (في بيئة حقيقية سيتم تحميل الملفات)
+            console.log("✅ مكتبتي - واجهة ترحيب عصرية محترفة");
+
+            // تحسين أداء إضافة تأثير دخول بسيط (اختياري)
+            document.querySelectorAll('.hero-card, .btn-large').forEach(el => {
+                el.addEventListener('mouseenter', (e) => {
+                    // تأثير بسيط لزيادة التفاعل
+                    if (e.target.classList && e.target.classList.contains('btn-large')) return;
+                });
+            });
+        })();
+    </script>
+
+    <!-- تحميل الملفات الخارجية المطلوبة بناءً على هيكل المشروع (معالجة آمنة لمنع الأخطاء 404) -->
+    <script>
+        (function loadExternalAssetsIfNeeded() {
+            // نحاول تحميل ملفات المشروع الأصلية فقط إذا كانت المسارات متاحة، 
+            // ولكن لكي لا يحدث خطأ في حالة عدم وجودها نستخدم محاولة ديناميكية آمنة.
+            // هذه الميزة تحافظ على الاتساق مع متطلبات الصفحة الأصلية.
+            function addScript(src) {
+                return new Promise((resolve) => {
+                    const script = document.createElement('script');
+                    script.src = src;
+                    script.onload = () => resolve(true);
+                    script.onerror = () => {
+                        console.warn(`⚠️ لم يتم العثور على الملف: ${src} (استمرار طبيعي)`);
+                        resolve(false);
+                    };
+                    document.body.appendChild(script);
+                });
+            }
+            // محاولة تحميل storage.js ثم shared.js بشكل تسلسلي اختياري
+            addScript('assets/js/core/storage.js').then(() => {
+                addScript('assets/js/shared.js');
+            });
+        })();
+    </script>
+
+    <!-- إضافة إشارات صغيرة لدعم التوافق التام مع أسلوب المتغيرات في التصميم الأصلي -->
+    <style>
+        /* تعزيز متغيرات css إضافية متطابقة مع النظام القديم */
+        .welcome-container .btn {
+            transition: all 0.3s ease;
+        }
+
+        /* أي دعم إضافي لـ variables.css أو global.css */
+        :root {
+            --dark: #0f2c4e;
+            --primary: #1e3a5f;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        /* ضمان أن الروابط تعمل بسلاسة */
+        a {
+            text-decoration: none;
+        }
+
+        /* تحسين تجربة اللمس */
+        .btn-large {
+            cursor: pointer;
+            user-select: none;
+        }
+    </style>
+
+</body>
+
+</html>

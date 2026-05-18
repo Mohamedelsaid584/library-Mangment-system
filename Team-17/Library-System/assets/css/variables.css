@@ -1,0 +1,35 @@
+/* variables.css - كل المتغيرات والألوان */
+
+:root {
+  /* الألوان الأساسية */
+  --primary: #007bff;
+  --primary-dark: #0056b3;
+  --danger: #dc3545;
+  --success: #28a745;
+  --warning: #ffc107;
+  --dark: #1a1a2e;
+  --light: #f0f2f5;
+  --white: #ffffff;
+  --text-dark: #333333;
+  --text-light: #e0e0e0;
+  --border: #dddddd;
+  --radius: 10px;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* الوضع الليلي */
+body.dark-mode {
+  --bg: #1a1a2e;
+  --card-bg: #16213e;
+  --text: #e0e0e0;
+  --border: #444444;
+}
+
+/* الوضع العادي */
+body {
+  --bg: #f0f2f5;
+  --card-bg: #ffffff;
+  --text: #333333;
+  background-color: var(--bg);
+  color: var(--text);
+}

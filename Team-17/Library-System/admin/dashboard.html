@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<button onclick="logout()" class="logout-btn">تسجيل الخروج</button>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - المكتبة</title>
+    <link rel="stylesheet" href="../assets/css/variables.css">
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>لوحة التحكم</h2>
+        <ul>
+            <li><a href="dashboard.html" class="active">الرئيسية</a></li>
+            <li><a href="add-book.html">إضافة كتاب</a></li>
+            <li><a href="manage-books.html">إدارة الكتب</a></li>
+            <li><a href="../index.html">العودة للمكتبة</a></li>
+        </ul>
+
+    </div>
+
+    <div class="main-content">
+        <h1>إحصائيات المكتبة</h1>
+
+        <div class="stats-container">
+            <div class="stat-card total">
+                <h3>إجمالي الكتب</h3>
+                <p id="totalBooks">0</p>
+            </div>
+            <div class="stat-card borrowed">
+                <h3>الكتب المعارة</h3>
+                <p id="borrowedBooks">0</p>
+            </div>
+            <div class="stat-card available">
+                <h3>الكتب المتاحة</h3>
+                <p id="availableBooks">0</p>
+            </div>
+        </div>
+
+        <div class="recent-books">
+            <h2>آخر الكتب المضافة</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>العنوان</th>
+                        <th>المؤلف</th>
+                        <th>التصنيف</th>
+                        <th>الحالة</th>
+                    </tr>
+                </thead>
+                <tbody id="recentBooksTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="../assets/js/core/storage.js"></script>
+    <script src="../assets/js/core/models.js"></script>
+    <script src="../assets/js/core/utils.js"></script>
+    <script src="../assets/js/services/bookService.js"></script>
+    <script src="../assets/js/services/borrowService.js"></script>
+    <script src="../assets/js/shared.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
